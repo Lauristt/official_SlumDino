@@ -1,0 +1,55 @@
+project_root: .
+
+dataset:
+  name: Mumbai_MD_2001
+  csv_path:
+  label_column: slum_coverage
+  label_threshold: 0.0
+  split_column: dataset_part
+  train_values: [Train]
+  val_values: [Validation]
+  test_values: []
+  random_val_fraction: 0.2
+
+features:
+  feature_dir: Code_RAs/Yuting/Output/features
+  # Image-level weak labels are bag labels. topk_mean is a simple MIL-style
+  # spatial aggregation: for each channel, keep the mean of its strongest
+  # patch activations instead of averaging over the whole tile.
+  pooling: topk_mean
+  topk_fraction: 0.1
+  layers:
+    - name: final
+      suffix: ""
+    # Uncomment after extracting layer-wise features.
+    # - name: layer06
+    #   suffix: "_layer06"
+    # - name: layer12
+    #   suffix: "_layer12"
+    # - name: layer18
+    #   suffix: "_layer18"
+    # - name: layer23
+    #   suffix: "_layer23"
+
+selection:
+  metric: fisher
+  top_k: 20
+  backend: cpu
+  standardize_before_scoring: false
+
+probe:
+  enabled: true
+  backend: cpu
+  epochs: 10
+  batch_size: 64
+  lr: 0.05
+  weight_decay: 0.001
+  seeds: [0, 1, 2]
+  class_weight: balanced
+  standardize: true
+
+run:
+  limit: all
+  selection: all
+  seed: 42
+  output_dir: Rounds/outputs/weak_supervision_mumbai

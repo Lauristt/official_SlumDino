@@ -1,0 +1,6 @@
+{
+  "url": "https://dinov3.llamameta.net/dinov3_vitl16/dinov3_vitl16_pretrain_sat493m-eadcf0ff.pth",
+  "hub_model_name": "dinov3_vitl16",
+  "feature_dim": 1024,
+  "patch_size": 16
+}

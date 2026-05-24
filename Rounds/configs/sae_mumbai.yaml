@@ -1,0 +1,83 @@
+project_root: .
+
+dataset:
+  name: Mumbai_MD_2001
+  csv_path:
+  label_column: slum_coverage
+  label_threshold: 0.0
+  split_column: dataset_part
+  train_values: [Train]
+  val_values: [Validation]
+  test_values: []
+  random_val_fraction: 0.2
+
+features:
+  feature_dir: Code_RAs/Yuting/Output/features
+  layers:
+    - name: final
+      suffix: ""
+    # After extracting intermediate features, switch with:
+    # --layers final,layer06,layer12,layer18,layer23
+    # or uncomment entries below.
+    # - name: layer06
+    #   suffix: "_layer06"
+    # - name: layer12
+    #   suffix: "_layer12"
+    # - name: layer18
+    #   suffix: "_layer18"
+    # - name: layer23
+    #   suffix: "_layer23"
+
+sae:
+  device: auto
+  train_splits: [all]
+  latent_dim: 4096
+  epochs: 10
+  batch_size: 8192
+  lr: 0.001
+  weight_decay: 0.0
+  l1_coef: 0.001
+  patches_per_tile: all
+  max_train_tokens: all
+  shuffle_records: true
+  shuffle_patches: true
+
+analysis:
+  enabled: true
+  eval_splits: [all]
+  batch_size: 8192
+  slum_patch_threshold: 0.0
+  activation_threshold: 0.0
+  hist_bins: 256
+  latent_chunk_size: 256
+  max_eval_tokens: all
+
+visualization:
+  enabled: true
+  top_latents: 12
+  examples_per_latent: 8
+  batch_size: 8192
+  cmap: magma
+  alpha: 0.45
+
+probe:
+  enabled: false
+  pooling: topk_mean
+  topk_fraction: 0.1
+  top_k: 20
+  metric: fisher
+  filter_backend: cpu
+  backend: cpu
+  epochs: 10
+  batch_size: 64
+  lr: 0.05
+  weight_decay: 0.001
+  seeds: [0, 1, 2]
+  class_weight: balanced
+  standardize: true
+
+run:
+  limit: all
+  selection: all
+  seed: 42
+  output_dir: Rounds/outputs/sae_mumbai

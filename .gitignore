@@ -1,0 +1,68 @@
+# System/editor noise
+.DS_Store
+._*
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# uv / virtual environments
+.venv/
+venv/
+env/
+
+# Local environment/config
+.env
+.env.*
+
+# Large local data and generated artifacts
+Dataset/
+Code_RAs/
+Findings_Jiayi/
+Mumbai_MD_2001/
+
+# External DINOv3 checkout and model weights
+dinov3/
+Configs/*.pth
+Configs/*.pt
+Configs/*.ckpt
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Experiment outputs
+Rounds/outputs/
+outputs/
+features/
+heatmaps/
+overlays/
+rgb_pca/
+umap/
+ChannelWise/
+round*_activation_analysis_sae/
+
+# Large generated media/results
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.npy
+*.npz
+*.parquet
+*.tar
+*.tar.gz
+*.zip

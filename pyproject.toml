@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dino-slum-analysis"
+version = "0.1.0"
+description = "Official code for auditing frozen DINOv3 satellite features on informal-settlement analysis."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Yuting Li" },
+  { name = "Gailiang Huang" },
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pillow>=10.0",
+  "matplotlib>=3.7",
+  "scikit-learn>=1.3",
+  "PyYAML>=6.0",
+  "torch>=2.2",
+  "torchvision>=0.17",
+  "tqdm>=4.66",
+  "umap-learn>=0.5",
+]
+
+[project.scripts]
+dino-extract-features = "dino_slum_analysis.features:main"
+dino-extract-resnet50-features = "dino_slum_analysis.resnet50_features:main"
+dino-umap-analysis = "dino_slum_analysis.umap_analysis:main"
+dino-channel-analysis = "dino_slum_analysis.channel_analysis:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
